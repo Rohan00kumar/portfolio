@@ -1,0 +1,224 @@
+/* Enhanced Skills Section with Vibrant Colors */
+:root {
+  --primary-blue: #0066ff;
+  --primary-purple: #6c63ff;
+  --accent-pink: #ff3366;
+  --accent-cyan: #00ccff;
+  --success-green: #00cc88;
+  --warning-orange: #ff9900;
+
+  --gradient-blue: linear-gradient(
+    135deg,
+    var(--primary-blue),
+    var(--accent-cyan)
+  );
+  --gradient-purple: linear-gradient(
+    135deg,
+    var(--primary-purple),
+    var(--accent-pink)
+  );
+  --gradient-multi: linear-gradient(
+    135deg,
+    var(--primary-blue),
+    var(--primary-purple),
+    var(--accent-pink)
+  );
+}
+
+/* Category Headers with Vibrant Accents */
+.skills-category-header {
+  position: relative;
+  margin: 2rem 0 1.5rem;
+  padding-left: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.skills-category-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 100%;
+  background: var(--gradient-blue);
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+
+/* Skills Grid Layout */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+/* Enhanced Skill Cards */
+.skill-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Category-specific gradients */
+.skill-card[data-category="Language"] {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 255, 0.05),
+    rgba(0, 204, 255, 0.05)
+  );
+}
+
+.skill-card[data-category="Framework"] {
+  background: linear-gradient(
+    135deg,
+    rgba(108, 99, 255, 0.05),
+    rgba(255, 51, 102, 0.05)
+  );
+}
+
+.skill-card[data-category="Database"] {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 204, 136, 0.05),
+    rgba(0, 204, 255, 0.05)
+  );
+}
+
+.skill-card[data-category="AI/ML"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 51, 102, 0.05),
+    rgba(108, 99, 255, 0.05)
+  );
+}
+
+.skill-card[data-category="DevOps"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 153, 0, 0.05),
+    rgba(255, 51, 102, 0.05)
+  );
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(13, 110, 253, 0.15);
+  border-color: var(--primary-blue);
+}
+
+/* Skill Icons with Category Colors */
+.skill-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-card[data-category="Language"] .skill-icon {
+  color: var(--primary-blue);
+}
+
+.skill-card[data-category="Framework"] .skill-icon {
+  color: var(--primary-purple);
+}
+
+.skill-card[data-category="Database"] .skill-icon {
+  color: var(--success-green);
+}
+
+.skill-card[data-category="AI/ML"] .skill-icon {
+  color: var(--accent-pink);
+}
+
+.skill-card[data-category="DevOps"] .skill-icon {
+  color: var(--warning-orange);
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.1);
+}
+
+/* Skill Names */
+.skill-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .skill-card {
+  background: rgba(23, 25, 35, 0.9);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .skill-name {
+  color: #fff;
+}
+
+body.dark-mode .skills-category-header {
+  color: #fff;
+}
+
+/* Animation Keyframes */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Stagger Animation for Cards */
+.skill-card {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.skill-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.skill-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.skill-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.skill-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .skills-category-header,
+  .skill-icon {
+    animation: none;
+    transition: none;
+  }
+}
