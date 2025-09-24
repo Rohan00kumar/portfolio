@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Exo+2:wght@400;600;700&display=swap"
     rel="stylesheet">
   <script type="application/ld+json">
     {
@@ -48,6 +48,7 @@
 
   <link href="assets/css/main.css" rel="stylesheet">
   <link href="assets/css/skills-enhanced.css" rel="stylesheet">
+  <link href="assets/css/design-system.css" rel="stylesheet">
 
 </head>
 
@@ -56,19 +57,20 @@
   <header id="header" aria-label="Main site header">
     <nav id="navmenu" class="navbar navbar-expand-lg navbar-light" aria-label="Main navigation">
       <div class="container-fluid px-3">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        <button class="nav-button navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
           aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
             <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#highlights">Highlights</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
-          <button id="themeToggle" class="btn ms-lg-3" aria-label="Toggle dark/light mode">
+          <button id="themeToggle" class="btn ms-lg-3" aria-label="Toggle dark mode" aria-pressed="false"
+            title="Toggle theme">
             <i class="bi bi-moon"></i>
           </button>
         </div>
@@ -76,102 +78,72 @@
     </nav>
   </header>
 
+  <div id="particles-js"></div>
+
   <main class="main">
     <!-- Home Section -->
-    <section id="home" class="hero section light-background">
+    <section id="home" class="hero section">
       <div class="container text-center py-5">
-        <h2>Rohan Kumar</h2>
+        <h1>Rohan Kumar</h1>
         <p class="lead">Designer | Developer | Programmer</p>
         <div class="social-links" aria-label="Social media links">
           <div class="d-flex justify-content-center gap-3 mt-3">
             <a href="#" class="social-icon" title="Instagram" tabindex="0" aria-label="Instagram"><i
                 class="bi bi-instagram"></i></a>
-            <a href="#" class="social-icon" title="GitHub" tabindex="0" aria-label="GitHub"><i
-                class="bi bi-github"></i></a>
-            <a href="#" class="social-icon" title="LinkedIn" tabindex="0" aria-label="LinkedIn"><i
-                class="bi bi-linkedin"></i></a>
+            <a href="https://github.com/Rohan00kumar" class="social-icon" title="GitHub" tabindex="0"
+              aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/rohan-kumar-a86218227/" class="social-icon" title="LinkedIn"
+              tabindex="0" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
       </div>
     </section>
     <!-- Skills Section -->
-    <section id="skills" class="section">
+    <section id="skills" class="section" aria-labelledby="skills-heading">
       <div class="container">
-        <h2 class="text-center mb-4">Skills</h2>
-        <div class="skills-container">
-          <div id="skills-list" class="skills-grid">
-            <!-- Skills will be rendered by JS -->
-            <noscript>
-              <div class="col-12 mb-2">
-                <h6 class="text-primary text-start mt-3 mb-2">Languages</h6>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-filetype-py mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">Python</h6>
-                </div>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-filetype-js mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">JavaScript</h6>
-                </div>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-filetype-html mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">HTML/CSS</h6>
-                </div>
-              </div>
-              <div class="col-12 mb-2">
-                <h6 class="text-primary text-start mt-3 mb-2">Frameworks</h6>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-lightning mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">React</h6>
-                </div>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-node-plus mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">Node.js</h6>
-                </div>
-              </div>
-              <div class="col-12 mb-2">
-                <h6 class="text-primary text-start mt-3 mb-2">Databases</h6>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-database mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">MongoDB</h6>
-                </div>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-database-fill mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">MySQL</h6>
-                </div>
-              </div>
-              <div class="col-12 mb-2">
-                <h6 class="text-primary text-start mt-3 mb-2">Other</h6>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-cpu mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">Machine Learning</h6>
-                </div>
-              </div>
-              <div class="col-6 col-md-4 col-lg-3 mb-4">
-                <div class="card text-center h-100 p-3">
-                  <i class="bi bi-git mb-2" style="font-size:2rem;color:#0d6efd;"></i>
-                  <h6 class="mb-1">Git</h6>
-                </div>
-              </div>
-            </noscript>
-          </div>
+        <h2 id="skills-heading" class="section-title text-center mb-4">Skills</h2>
+
+        <div class="skills-grid" role="list" aria-label="Skills categories">
+          <!-- Card: Programming Languages -->
+          <article class="skills-card" role="listitem" aria-labelledby="sk-lang">
+            <h3 id="sk-lang" class="skills-card-title">Programming Languages</h3>
+            <ul class="skills-list" role="list" aria-label="Programming Languages">
+              <li class="skill-chip" tabindex="0">Python</li>
+              <li class="skill-chip" tabindex="0">JavaScript</li>
+              <li class="skill-chip" tabindex="0">HTML/CSS</li>
+            </ul>
+          </article>
+
+          <!-- Card: Framework -->
+          <article class="skills-card" role="listitem" aria-labelledby="sk-fw">
+            <h3 id="sk-fw" class="skills-card-title">Framework</h3>
+            <ul class="skills-list" role="list" aria-label="Frameworks">
+              <li class="skill-chip" tabindex="0">React</li>
+              <li class="skill-chip" tabindex="0">Node.js</li>
+            </ul>
+          </article>
+
+          <!-- Card: Database -->
+          <article class="skills-card" role="listitem" aria-labelledby="sk-db">
+            <h3 id="sk-db" class="skills-card-title">Database</h3>
+            <ul class="skills-list" role="list" aria-label="Databases">
+              <li class="skill-chip" tabindex="0">MongoDB</li>
+              <li class="skill-chip" tabindex="0">MySQL</li>
+            </ul>
+          </article>
+
+          <!-- Card: Other -->
+          <article class="skills-card" role="listitem" aria-labelledby="sk-other">
+            <h3 id="sk-other" class="skills-card-title">Other</h3>
+            <ul class="skills-list" role="list" aria-label="Other skills">
+              <li class="skill-chip" tabindex="0">Machine Learning</li>
+              <li class="skill-chip" tabindex="0">Git</li>
+            </ul>
+          </article>
         </div>
+      </div>
     </section>
+
 
     <!-- Highlights Section -->
     <section id="highlights" class="section">
@@ -182,18 +154,50 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="section">
+    <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
-        <h2 class="text-center mb-4">Projects</h2>
-        <div class="project-categories text-center mb-4">
-          <button class="btn btn-outline-primary mx-1" data-category="all">All</button>
-          <button class="btn btn-outline-secondary mx-1" data-category="ml">Machine Learning</button>
-          <button class="btn btn-outline-success mx-1" data-category="web">Web Development</button>
-          <button class="btn btn-outline-info mx-1" data-category="other">Other Tech</button>
+        <h2 id="projects-heading" class="section-title text-center mb-4">Projects</h2>
+
+        <div class="project-controls text-center mb-3" role="toolbar" aria-label="Project categories">
+          <button class="proj-filter btn-filter active" data-category="all">All</button>
+          <button class="proj-filter btn-filter" data-category="ml">Machine Learning</button>
+          <button class="proj-filter btn-filter" data-category="web">Web Development</button>
+          <button class="proj-filter btn-filter" data-category="other">Other Tech</button>
         </div>
-        <div id="projects-list" class="row justify-content-center"></div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite" aria-atomic="true">
+          <!-- Project cards rendered by JS -->
+        </div>
+
+        <!-- Accessible Modal (hidden until opened) -->
+        <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
+          aria-labelledby="modal-title">
+          <div class="project-modal-panel" role="document">
+            <button class="modal-close" aria-label="Close project details">&times;</button>
+            <header class="modal-header">
+              <h3 id="modal-title"></h3>
+              <p id="modal-subtitle" class="muted"></p>
+            </header>
+            <div class="modal-body">
+              <div id="modal-screens" class="modal-screens"></div>
+              <section class="modal-section">
+                <h4>Overview</h4>
+                <p id="modal-overview"></p>
+              </section>
+              <section class="modal-section">
+                <h4>Tech Stack</h4>
+                <ul id="modal-tech" class="tech-list"></ul>
+              </section>
+            </div>
+            <footer class="modal-footer">
+              <a id="modal-link" class="btn btn-outline-light" href="#" target="_blank" rel="noopener">Open Project</a>
+            </footer>
+          </div>
+          <div class="project-modal-backdrop" tabindex="-1" data-dismiss="modal"></div>
+        </div>
       </div>
     </section>
+
 
     <!-- Contact Section -->
     <section id="contact" class="section">
@@ -215,20 +219,26 @@
         <div class="d-flex justify-content-center gap-3 mt-2">
           <a href="#" class="social-icon" title="Instagram" tabindex="0" aria-label="Instagram"><i
               class="bi bi-instagram"></i></a>
-          <a href="#" class="social-icon" title="GitHub" tabindex="0" aria-label="GitHub"><i
-              class="bi bi-github"></i></a>
-          <a href="#" class="social-icon" title="LinkedIn" tabindex="0" aria-label="LinkedIn"><i
-              class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/Rohan00kumar" class="social-icon" title="GitHub" tabindex="0"
+            aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/rohan-kumar-a86218227/" class="social-icon" title="LinkedIn" tabindex="0"
+            aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Vendor JS Files -->
+  <!-- Particle Background -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+  <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/portfolio.js"></script>
   <script src="assets/js/skills-enhanced.js"></script>
+  <script src="assets/js/accessibility.js"></script>
+  <script src="assets/js/effects.js"></script>
 
 </body>
 
