@@ -10,7 +10,7 @@
       id: "p1",
       title: "Gesture-Based Presentation Controller",
       category: "ml",
-      thumbnail: "assets/img/projects/presentation-controller.jpg",
+      thumbnail: "./assets/img/gs.png",
       subtitle: "Control slides with hand gestures",
       tech: ["Python", "OpenCV", "MediaPipe"],
       overview:
@@ -21,7 +21,7 @@
       id: "p2",
       title: "Emogram",
       category: "ml",
-      thumbnail: "assets/img/projects/emogram.jpg",
+      thumbnail: "./assets/img/em.png",
       subtitle: "Text emotion analysis & visualization",
       tech: ["Python", "NLP"],
       overview:
@@ -32,7 +32,7 @@
       id: "p3",
       title: "StudiMI",
       category: "web",
-      thumbnail: "assets/img/projects/studimi.jpg",
+      thumbnail: "./assets/img/st.png",
       subtitle: "Student resource sharing platform",
       tech: ["React", "Node.js", "MongoDB"],
       overview:
@@ -43,7 +43,7 @@
       id: "p4",
       title: "USSD-Based Transaction System",
       category: "other",
-      thumbnail: "assets/img/projects/ussd-system.jpg",
+      thumbnail: "./assets/img/us.png",
       subtitle: "Secure USSD transactions",
       tech: ["Node.js", "Express.js", "Twilio API"],
       overview:
@@ -54,8 +54,8 @@
       id: "p5",
       title: "LoadStream",
       category: "web",
-      thumbnail: "assets/img/projects/loadstream.jpg",
-      subtitle: "Adaptive video streaming",
+      thumbnail: "./assets/img/ls.png",
+      subtitle: "Adaptive load balancer",
       tech: ["JavaScript", "HTML5", "CSS3"],
       overview:
         "An adaptive streaming solution that adjusts video quality based on network conditions to provide seamless viewing experiences.",
@@ -65,8 +65,8 @@
       id: "p6",
       title: "Layra",
       category: "web",
-      thumbnail: "assets/img/projects/layra.jpg",
-      subtitle: "Interactive learning platform",
+      thumbnail: "./assets/img/ly.png",
+      subtitle: "Interactive Ai Bot",
       tech: ["React", "Node.js", "MongoDB"],
       overview:
         "A platform designed to facilitate learning through interactive modules and assessments, promoting student engagement and knowledge retention.",
@@ -76,7 +76,7 @@
       id: "p7",
       title: "KalmanFlow",
       category: "ml",
-      thumbnail: "assets/img/projects/kalmanflow.jpg",
+      thumbnail: "./assets/img/kf.png",
       subtitle: "Real-time data prediction",
       tech: ["Python", "NumPy"],
       overview:
@@ -87,7 +87,7 @@
       id: "p8",
       title: "Habitable Exoplanet Exploration",
       category: "other",
-      thumbnail: "assets/img/projects/habitable-exoplanet.jpg",
+      thumbnail: "./assets/img/hx.png",
       subtitle: "Explore habitable exoplanets",
       tech: ["React", "NASA APIs"],
       overview:
