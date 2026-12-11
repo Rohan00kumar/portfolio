@@ -1,245 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rohan Kumar Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan Kumar — Portfolio</title>
   <meta name="description"
-    content="Portfolio of Rohan Kumar, developer and designer. Showcasing projects, skills, and contact information.">
-  <meta name="keywords" content="portfolio, developer, designer, projects, skills, contact, Rohan Kumar">
-  <meta name="author" content="Rohan Kumar">
-  <meta name="theme-color" content="#0d6efd">
-  <meta property="og:title" content="Rohan Kumar Portfolio">
+    content="Portfolio of Rohan Kumar, Full-Stack Developer, AI/ML Engineer & Designer. Explore projects, technical documentation, skills, highlights, and contact." />
+  <meta name="keywords" content="Rohan Kumar, portfolio, full-stack developer, machine learning, React, Python, Node.js" />
+  <meta name="author" content="Rohan Kumar" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta property="og:title" content="Rohan Kumar — Developer & Designer Portfolio" />
   <meta property="og:description"
-    content="Portfolio of Rohan Kumar, developer and designer. Showcasing projects, skills, and contact information.">
-  <meta property="og:image" content="assets/img/hero-bg.jpg">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rohankumar.com">
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    content="Explore Rohan Kumar's projects, interactive tech stack docs, interview prep concepts, skills, and achievements." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Exo+2:wght@400;600;700&display=swap"
-    rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Exo+2:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Rohan Kumar",
-      "url": "https://rohankumar.com",
       "sameAs": [
-        "https://github.com/rohankumar",
-        "https://linkedin.com/in/rohankumar"
+        "https://github.com/Rohan00kumar",
+        "https://www.linkedin.com/in/rohan-kumar-a86218227/"
       ],
       "jobTitle": "Developer & Designer",
-      "image": "assets/img/hero-bg.jpg",
-      "description": "Portfolio of Rohan Kumar, developer and designer. Showcasing projects, skills, and contact information."
+      "description": "Portfolio of Rohan Kumar, developer and designer."
     }
   </script>
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/skills-enhanced.css" rel="stylesheet">
-  <link href="assets/css/design-system.css" rel="stylesheet">
-
 </head>
 
-<body class="index-page">
-
-  <header id="header" aria-label="Main site header">
-    <nav id="navmenu" class="navbar navbar-expand-lg navbar-light" aria-label="Main navigation">
-      <div class="container-fluid px-3">
-        <button class="nav-button navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-            <li class="nav-item"><a class="nav-link" href="#highlights">Highlights</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          </ul>
-          <button id="themeToggle" class="btn ms-lg-3" aria-label="Toggle dark mode" aria-pressed="false"
-            title="Toggle theme">
-            <i class="bi bi-moon"></i>
-          </button>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <div id="particles-js"></div>
-
-  <main class="main">
-    <!-- Home Section -->
-    <section id="home" class="hero section">
-      <div class="container text-center py-5">
-        <h1>Rohan Kumar</h1>
-        <p class="lead">Designer | Developer | Programmer</p>
-        <div class="social-links" aria-label="Social media links">
-          <div class="d-flex justify-content-center gap-3 mt-3">
-            <a href="#" class="social-icon" title="Instagram" tabindex="0" aria-label="Instagram"><i
-                class="bi bi-instagram"></i></a>
-            <a href="https://github.com/Rohan00kumar" class="social-icon" title="GitHub" tabindex="0"
-              aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/rohan-kumar-a86218227/" class="social-icon" title="LinkedIn"
-              tabindex="0" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Skills Section -->
-    <section id="skills" class="section" aria-labelledby="skills-heading">
-      <div class="container">
-        <h2 id="skills-heading" class="section-title text-center mb-4">Skills</h2>
-
-        <div class="skills-grid" role="list" aria-label="Skills categories">
-          <!-- Card: Programming Languages -->
-          <article class="skills-card" role="listitem" aria-labelledby="sk-lang">
-            <h3 id="sk-lang" class="skills-card-title">Programming Languages</h3>
-            <ul class="skills-list" role="list" aria-label="Programming Languages">
-              <li class="skill-chip" tabindex="0">Python</li>
-              <li class="skill-chip" tabindex="0">JavaScript</li>
-              <li class="skill-chip" tabindex="0">HTML/CSS</li>
-            </ul>
-          </article>
-
-          <!-- Card: Framework -->
-          <article class="skills-card" role="listitem" aria-labelledby="sk-fw">
-            <h3 id="sk-fw" class="skills-card-title">Framework</h3>
-            <ul class="skills-list" role="list" aria-label="Frameworks">
-              <li class="skill-chip" tabindex="0">React</li>
-              <li class="skill-chip" tabindex="0">Node.js</li>
-            </ul>
-          </article>
-
-          <!-- Card: Database -->
-          <article class="skills-card" role="listitem" aria-labelledby="sk-db">
-            <h3 id="sk-db" class="skills-card-title">Database</h3>
-            <ul class="skills-list" role="list" aria-label="Databases">
-              <li class="skill-chip" tabindex="0">MongoDB</li>
-              <li class="skill-chip" tabindex="0">MySQL</li>
-            </ul>
-          </article>
-
-          <!-- Card: Other -->
-          <article class="skills-card" role="listitem" aria-labelledby="sk-other">
-            <h3 id="sk-other" class="skills-card-title">Other</h3>
-            <ul class="skills-list" role="list" aria-label="Other skills">
-              <li class="skill-chip" tabindex="0">Machine Learning</li>
-              <li class="skill-chip" tabindex="0">Git</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Highlights Section -->
-    <section id="highlights" class="section">
-      <div class="container">
-        <h2 class="text-center mb-4">Highlights</h2>
-        <div id="highlights-list" class="row justify-content-center"></div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="container">
-        <h2 id="projects-heading" class="section-title text-center mb-4">Projects</h2>
-
-        <div class="project-controls text-center mb-3" role="toolbar" aria-label="Project categories">
-          <button class="proj-filter btn-filter active" data-category="all">All</button>
-          <button class="proj-filter btn-filter" data-category="ml">Machine Learning</button>
-          <button class="proj-filter btn-filter" data-category="web">Web Development</button>
-          <button class="proj-filter btn-filter" data-category="other">Other Tech</button>
-        </div>
-
-        <div id="projects-grid" class="projects-grid" aria-live="polite" aria-atomic="true">
-          <!-- Project cards rendered by JS -->
-        </div>
-
-        <!-- Accessible Modal (hidden until opened) -->
-        <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
-          aria-labelledby="modal-title">
-          <div class="project-modal-panel" role="document">
-            <button class="modal-close" aria-label="Close project details">&times;</button>
-            <header class="modal-header">
-              <h3 id="modal-title"></h3>
-              <p id="modal-subtitle" class="muted"></p>
-            </header>
-            <div class="modal-body">
-              <div id="modal-screens" class="modal-screens"></div>
-              <section class="modal-section">
-                <h4>Overview</h4>
-                <p id="modal-overview"></p>
-              </section>
-              <section class="modal-section">
-                <h4>Tech Stack</h4>
-                <ul id="modal-tech" class="tech-list"></ul>
-              </section>
-            </div>
-            <footer class="modal-footer">
-              <a id="modal-link" class="btn btn-outline-light" href="#" target="_blank" rel="noopener">Open Project</a>
-            </footer>
-          </div>
-          <div class="project-modal-backdrop" tabindex="-1" data-dismiss="modal"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="text-center mb-4">Contact</h2>
-        <div class="contact-email-box mx-auto contact-form text-center">
-          <p class="mb-3">Feel free to reach out via email for collaboration, questions, or opportunities!</p>
-          <a href="mailto:rohankumar@email.com" class="btn btn-primary px-4 py-2">Send Email</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="footer" class="footer position-relative light-background">
-    <div class="container text-center py-3">
-      <h3 class="sitename">Rohan Kumar</h3>
-      <p>© 2025 Rohan Kumar. All Rights Reserved.</p>
-      <div class="social-links d-flex justify-content-center" aria-label="Social media links">
-        <div class="d-flex justify-content-center gap-3 mt-2">
-          <a href="#" class="social-icon" title="Instagram" tabindex="0" aria-label="Instagram"><i
-              class="bi bi-instagram"></i></a>
-          <a href="https://github.com/Rohan00kumar" class="social-icon" title="GitHub" tabindex="0"
-            aria-label="GitHub"><i class="bi bi-github"></i></a>
-          <a href="https://www.linkedin.com/in/rohan-kumar-a86218227/" class="social-icon" title="LinkedIn" tabindex="0"
-            aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Vendor JS Files -->
-  <!-- Particle Background -->
+<body>
+  <div id="root"></div>
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/portfolio.js"></script>
-  <script src="assets/js/skills-enhanced.js"></script>
-  <script src="assets/js/accessibility.js"></script>
-  <script src="assets/js/effects.js"></script>
-
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 
 </html>
