@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="obg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#10152a"/>
+      <stop offset="100%" stop-color="#080a10"/>
+    </linearGradient>
+    <linearGradient id="oneon" x1="180" y1="220" x2="844" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f7ff"/>
+      <stop offset="55%" stop-color="#9d4edd"/>
+      <stop offset="100%" stop-color="#ff2975"/>
+    </linearGradient>
+    <radialGradient id="oglow" cx="50%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00f7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#obg)"/>
+  <circle cx="512" cy="520" r="420" fill="url(#oglow)"/>
+
+  <!-- Top Bar -->
+  <rect x="0" y="34" width="1024" height="72" fill="#0b1120" stroke="#00f7ff" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="512" y="83" text-anchor="middle" font-family="'Exo 2', Arial, sans-serif" font-weight="800" font-size="38" fill="#eaf9ff" letter-spacing="3">ORBIT: INTERACTIVE CLOUD WORKSPACE</text>
+
+  <!-- Elliptical Orbits -->
+  <ellipse cx="512" cy="520" rx="330" ry="135" transform="rotate(-24 512 520)" stroke="url(#oneon)" stroke-width="4" opacity="0.8"/>
+  <ellipse cx="512" cy="520" rx="330" ry="135" transform="rotate(24 512 520)" stroke="#00f7ff" stroke-width="3" stroke-dasharray="10 10" opacity="0.65"/>
+  <circle cx="512" cy="520" r="230" stroke="#9d4edd" stroke-width="2" opacity="0.35"/>
+
+  <!-- Central Core -->
+  <circle cx="512" cy="520" r="98" fill="#0b1224" stroke="url(#oneon)" stroke-width="6"/>
+  <circle cx="512" cy="520" r="56" fill="#00f7ff" fill-opacity="0.16" stroke="#00f7ff" stroke-width="3"/>
+  <circle cx="512" cy="520" r="18" fill="#00f7ff"/>
+
+  <!-- Satellites -->
+  <circle cx="220" cy="400" r="22" fill="#0a0b12" stroke="#00f7ff" stroke-width="5"/>
+  <circle cx="805" cy="640" r="22" fill="#0a0b12" stroke="#ff2975" stroke-width="5"/>
+  <circle cx="770" cy="360" r="18" fill="#0a0b12" stroke="#9d4edd" stroke-width="5"/>
+  <circle cx="255" cy="675" r="18" fill="#0a0b12" stroke="#00e0a8" stroke-width="5"/>
+
+  <!-- Bottom Glow & Brand -->
+  <line x1="140" y1="860" x2="884" y2="860" stroke="url(#oneon)" stroke-width="3" opacity="0.7"/>
+  <text x="512" y="945" text-anchor="middle" font-family="'Exo 2', Arial, sans-serif" font-weight="800" font-size="52" fill="#00f7ff" letter-spacing="6">ORBIT</text>
+</svg>

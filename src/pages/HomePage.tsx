@@ -71,9 +71,8 @@ export const HomePage: React.FC = () => {
               <p className="hero-role">Designer &nbsp;|&nbsp; Developer &nbsp;|&nbsp; Programmer</p>
 
               <p className="hero-desc">
-                Building intelligent full-stack systems, real-time computer vision tools, and
-                scalable web architectures — documented end-to-end with tech-stack deep dives and
-                engineering interview concepts.
+                Building intelligent full-stack systems, real-time computer vision tools, AI architectures and
+                scalable web architectures documented end-to-end with tech-stack deep dives.
               </p>
 
               <div className="hero-cta-row">

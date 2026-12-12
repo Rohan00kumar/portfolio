@@ -136,16 +136,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p2',
     slug: 'emogram',
-    title: 'Emogram',
+    title: 'Emogram (Social Sentinel)',
     category: 'ml',
     categoryLabel: 'Machine Learning',
     thumbnail: '/assets/img/em.png',
-    subtitle: 'Text emotion analysis & visualization',
+    subtitle: 'Text emotion & sentiment intelligence',
     overview:
-      'A Python NLP package that classifies multi-class human emotions in text and generates interactive visual polarity and emotion-distribution insights.',
+      'A Python & web sentiment analysis suite (Emogram / Social Sentinel) that classifies multi-class human emotions in text and visualizes polarity and sentiment shifts.',
     tech: ['Python', 'NLP', 'Scikit-Learn'],
-    githubUrl: 'https://github.com/Placement-25/Emogram',
-    liveUrl: undefined,
+    githubUrl: 'https://github.com/Social-Sentinal/SocialSentinel.git',
+    liveUrl: 'https://social-sentinel-tan.vercel.app/',
     demoHighlights: [
       'Modular Python package API for single-sentence & batch corpus analysis',
       'Multi-emotion classification (joy, sadness, anger, fear, surprise, neutral)',
@@ -219,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
       'A full-stack MERN platform enabling students to upload, discover, bookmark, and organize academic notes, past papers, and collaborative study materials.',
     tech: ['React', 'Node.js', 'MongoDB', 'Express'],
     githubUrl: 'https://github.com/Placement-25/StudiMI',
-    liveUrl: undefined,
+    liveUrl: 'https://studi-mi.vercel.app/',
     demoHighlights: [
       'Role-based JWT authentication with protected student resource endpoints',
       'Tag, semester, and subject-based indexing for fast note discovery',
@@ -443,7 +443,7 @@ export const PROJECTS: ProjectItem[] = [
       'An interactive full-stack AI bot and learning workspace combining conversational guidance, structured study modules, and persistent user progress in MongoDB.',
     tech: ['React', 'Node.js', 'MongoDB', 'AI APIs'],
     githubUrl: 'https://github.com/Placement-25/Layra',
-    liveUrl: undefined,
+    liveUrl: 'https://layra-theta.vercel.app/',
     demoHighlights: [
       'Conversational AI tutor tailored for interactive topic mastery',
       'Persistent chat history, module progress, and adaptive quizzes in MongoDB',
@@ -578,16 +578,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'p8',
     slug: 'habitable-exoplanet-exploration',
-    title: 'Habitable Exoplanet Exploration',
+    title: 'Habitable Exoplanet Exploration (Cosmos)',
     category: 'other',
     categoryLabel: 'Astrophysics & Web',
     thumbnail: '/assets/img/hx.png',
     subtitle: 'ML-backed habitable exoplanet explorer',
     overview:
-      'An interactive scientific web application integrating NASA Exoplanet Archive data with ML habitability scoring to explore potentially Earth-like worlds.',
+      'An interactive scientific web application (Cosmos) integrating NASA Exoplanet Archive data with ML habitability scoring to explore potentially Earth-like worlds.',
     tech: ['React', 'NASA APIs', 'Machine Learning'],
     githubUrl: 'https://github.com/Exo-Planetry/Cosmos_web',
-    liveUrl: undefined,
+    liveUrl: 'https://cosmos-web-4ddd.vercel.app/',
     demoHighlights: [
       'Integrates real astronomical datasets from NASA Exoplanet Archive APIs',
       'Visualizes Habitable Zone (Goldilocks) boundaries, stellar flux & planetary radius',
@@ -640,6 +640,144 @@ export const PROJECTS: ProjectItem[] = [
           answer:
             'Stellar insolation flux (energy received relative to Earth), equilibrium surface temperature, planetary radius/mass (rocky vs gas giant boundary around ~1.6 Earth radii), and host star spectral type/stability.',
           keyConcepts: ['Insolation Flux', 'Habitable Zone', 'Domain Feature Engineering'],
+        },
+      ],
+    },
+  },
+  {
+    id: 'p9',
+    slug: 'livio',
+    title: 'Livio — Best PG Near Me',
+    category: 'web',
+    categoryLabel: 'Web Development',
+    thumbnail: '/assets/img/livio.svg',
+    subtitle: 'Verified PG & co-living discovery platform',
+    overview:
+      'A full-stack accommodation discovery platform helping students and professionals search verified PG stays, compare amenities, filter by budget and locality, and connect directly without brokerage.',
+    tech: ['React', 'Node.js', 'MongoDB', 'REST API'],
+    githubUrl: 'https://github.com/Rohan00kumar',
+    liveUrl: 'https://www.bestpgnearme.com/',
+    demoHighlights: [
+      'Production live deployment serving verified PG & co-living listings at bestpgnearme.com',
+      'Location-first filtering by price, room sharing type, food & Wi-Fi amenities',
+      'Direct owner inquiry workflow with SEO-friendly listing pages',
+    ],
+    setupCommands: [
+      '# Live production site available at:',
+      'https://www.bestpgnearme.com/',
+    ],
+    docs: {
+      architectureSummary:
+        'Client-server web architecture featuring fast filterable listing feeds, structured property metadata schemas, media optimization, and direct lead/booking inquiries backed by REST APIs and indexed database queries.',
+      pipelineSteps: [
+        { label: 'Discovery UI', detail: 'Locality search, budget sliders & amenity filters' },
+        { label: 'API Query Layer', detail: 'Paginated & indexed property filtering' },
+        { label: 'Listing Store', detail: 'Verified PG metadata, pricing & room tiers' },
+        { label: 'Lead Capture', detail: 'Direct visit booking & owner notifications' },
+      ],
+      techDeepDive: [
+        {
+          name: 'React + Modern Web UI',
+          role: 'Responsive listing cards, search filters & detail views',
+          whyChosen: 'Instant client-side filter transitions and mobile-first browsing for students on the move.',
+          tradeoff: 'Requires SSR/meta-tag optimization or pre-rendering for strong local search SEO.',
+        },
+        {
+          name: 'Indexed Property Database',
+          role: 'Geo/locality & multi-facet amenity querying',
+          whyChosen: 'Supports fast compound queries across city, rent range, and occupancy type.',
+          tradeoff: 'Needs thoughtful cache invalidation when property availability changes.',
+        },
+      ],
+      challenges: [
+        {
+          challenge: 'Multi-filter search latency when combining city, price band, gender preference, and amenities.',
+          solution: 'Structured compound database indexes and debounced URL-synced filter queries with pagination.',
+        },
+        {
+          challenge: 'Ensuring listing trust and clean mobile image load times across property galleries.',
+          solution: 'Implemented lazy-loaded responsive images and structured verification badges per property.',
+        },
+      ],
+      interviewQA: [
+        {
+          question: 'How do you design fast multi-facet filtering (price, location, amenities) in a listings app?',
+          answer:
+            'Sync filter state with URL query parameters for shareable links, debounce rapid slider changes on the client, and back the API with compound indexes + cursor/limit pagination so queries stay sub-50ms as listings grow.',
+          keyConcepts: ['Compound Indexing', 'Debouncing', 'URL State Sync', 'Pagination'],
+        },
+        {
+          question: 'How would you improve SEO and Core Web Vitals for a real-estate/PG marketplace?',
+          answer:
+            'Pre-render or SSR city/property pages with semantic schema.org LodgingBusiness metadata, serve compressed WebP/AVIF images with explicit aspect ratios to eliminate CLS, and cache popular city queries at the CDN edge.',
+          keyConcepts: ['Core Web Vitals', 'CLS Prevention', 'Edge Caching', 'Structured Data'],
+        },
+      ],
+    },
+  },
+  {
+    id: 'p10',
+    slug: 'orbit',
+    title: 'ORBIT',
+    category: 'web',
+    categoryLabel: 'Web Development',
+    thumbnail: '/assets/img/orbit.svg',
+    subtitle: 'Modular cloud & AI frontend workspace',
+    overview:
+      'A sleek, responsive cloud-connected frontend workspace built for modular workflows, real-time API orchestration, and streamlined interactive user experiences.',
+    tech: ['React', 'TypeScript', 'Vercel', 'REST API'],
+    githubUrl: 'https://github.com/Rohan00kumar',
+    liveUrl: 'https://frontend-lyara.vercel.app/',
+    demoHighlights: [
+      'Deployed live on Vercel Edge Network with instant global routing',
+      'Modular component architecture with resilient async API state handling',
+      'Responsive glassmorphic workspace tailored for desktop & mobile viewports',
+    ],
+    setupCommands: [
+      '# Live production deployment available at:',
+      'https://frontend-lyara.vercel.app/',
+    ],
+    docs: {
+      architectureSummary:
+        'Single-page React application deployed on Vercel CDN communicating asynchronously with backend microservices via typed REST endpoints, structured state hooks, and optimistic UI updates.',
+      pipelineSteps: [
+        { label: 'Edge Delivery', detail: 'Vercel CDN serves static React bundle' },
+        { label: 'Client Router', detail: 'Code-split views & guarded navigation' },
+        { label: 'Typed API Client', detail: 'Fetch wrappers with retry & error boundaries' },
+        { label: 'Backend Services', detail: 'Cloud APIs & persistent state sync' },
+      ],
+      techDeepDive: [
+        {
+          name: 'React + Component System',
+          role: 'Composable UI views and state orchestration',
+          whyChosen: 'Strong component isolation keeps complex multi-panel dashboards maintainable.',
+          tradeoff: 'Requires disciplined memoization and route-level code splitting to keep initial JS lean.',
+        },
+        {
+          name: 'Vercel Edge Deployment',
+          role: 'Automated CI/CD & global CDN distribution',
+          whyChosen: 'Zero-config preview deployments per branch and sub-50ms TTFB worldwide.',
+          tradeoff: 'SPA routes require explicit rewrite rules in vercel.json to prevent 404s on refresh.',
+        },
+      ],
+      challenges: [
+        {
+          challenge: 'Handling network latency and partial API failures gracefully in a multi-module frontend.',
+          solution: 'Added structured loading skeletons, abortable fetch requests, and isolated error boundaries.',
+        },
+      ],
+      interviewQA: [
+        {
+          question: 'Why do SPAs return 404 on deep route refreshes on static hosts, and how do you fix it?',
+          answer:
+            'Static CDNs look for a physical file matching the URL path (e.g. /dashboard/index.html). Configuring a rewrite rule in vercel.json to route non-asset requests to /index.html lets React Router resolve the route client-side.',
+          keyConcepts: ['SPA Routing', 'Edge Rewrites', 'vercel.json', 'CDN Caching'],
+        },
+        {
+          question: 'How do you prevent race conditions when users switch tabs or trigger rapid API fetches?',
+          answer:
+            'Use AbortController inside useEffect cleanup (or request IDs / TanStack Query cancellation) so stale responses from earlier requests are aborted or ignored before updating state.',
+          keyConcepts: ['AbortController', 'Race Conditions', 'Async State', 'Cleanup Effects'],
         },
       ],
     },

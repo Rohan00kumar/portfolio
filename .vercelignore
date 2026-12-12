@@ -9,3 +9,4 @@ forms
 assets/vendor
 Readme.txt
 *.tsbuildinfo
+project.txt

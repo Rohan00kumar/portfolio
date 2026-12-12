@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070c17"/>
+      <stop offset="50%" stop-color="#0e1729"/>
+      <stop offset="100%" stop-color="#0a0b12"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="160" y1="220" x2="860" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00f7ff"/>
+      <stop offset="100%" stop-color="#9d4edd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#00f7ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#00f7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="530" r="420" fill="url(#glow)"/>
+  <!-- Top Bar matching existing cards -->
+  <rect x="0" y="34" width="1024" height="72" fill="#f8fafc"/>
+  <text x="512" y="83" text-anchor="middle" font-family="'Exo 2', Arial, sans-serif" font-weight="800" font-size="38" fill="#0b1324" letter-spacing="2">LIVIO: SMART PG &amp; CO-LIVING FINDER</text>
+
+  <!-- Grid lines -->
+  <g stroke="#00f7ff" stroke-opacity="0.1" stroke-width="1.5">
+    <line x1="120" y1="220" x2="904" y2="220"/>
+    <line x1="120" y1="420" x2="904" y2="420"/>
+    <line x1="120" y1="620" x2="904" y2="620"/>
+    <line x1="120" y1="820" x2="904" y2="820"/>
+    <line x1="220" y1="160" x2="220" y2="860"/>
+    <line x1="512" y1="160" x2="512" y2="860"/>
+    <line x1="804" y1="160" x2="804" y2="860"/>
+  </g>
+
+  <!-- Holographic Map Ring -->
+  <circle cx="512" cy="520" r="250" stroke="url(#neon)" stroke-width="3" stroke-dasharray="12 10" opacity="0.7"/>
+  <circle cx="512" cy="520" r="190" stroke="#00f7ff" stroke-width="2" opacity="0.4"/>
+
+  <!-- Futuristic House / Pin Icon -->
+  <path d="M512 275C414 275 335 354 335 452C335 584 512 765 512 765C512 765 689 584 689 452C689 354 610 275 512 275Z" fill="#0d1526" stroke="url(#neon)" stroke-width="6"/>
+  <path d="M432 455L512 390L592 455V535H540V482H484V535H432V455Z" fill="#00f7ff" fill-opacity="0.18" stroke="#00f7ff" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="512" cy="450" r="14" fill="#9d4edd"/>
+
+  <!-- Floating amenity nodes -->
+  <g fill="#0e1628" stroke="#00f7ff" stroke-width="2.5">
+    <rect x="170" y="340" width="135" height="48" rx="14"/>
+    <rect x="720" y="340" width="145" height="48" rx="14"/>
+    <rect x="180" y="640" width="145" height="48" rx="14"/>
+    <rect x="705" y="640" width="150" height="48" rx="14"/>
+  </g>
+  <g font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="20" fill="#e6e9f0" text-anchor="middle">
+    <text x="237" y="371">VERIFIED PG</text>
+    <text x="792" y="371">GEO SEARCH</text>
+    <text x="252" y="671">NEARBY HUB</text>
+    <text x="780" y="671">ZERO BROKER</text>
+  </g>
+
+  <!-- Bottom Glow Line & Brand -->
+  <line x1="120" y1="860" x2="904" y2="860" stroke="url(#neon)" stroke-width="3" opacity="0.7"/>
+  <text x="512" y="945" text-anchor="middle" font-family="'Exo 2', Arial, sans-serif" font-weight="800" font-size="52" fill="#e6e9f0">Livio</text>
+</svg>
