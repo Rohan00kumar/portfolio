@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
   Copy,
   Check,
   Radio,
+  CheckCircle2,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/projects';
 import { LiveDemoModal } from '../components/LiveDemoModal';
@@ -140,8 +141,8 @@ export const ProjectDocsPage: React.FC = () => {
             <BookOpen size={16} />
             <span>Project Docs Explorer</span>
           </div>
-          <p style={{ margin: '0.35rem 0 0.75rem', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
-            Select any project to review architecture, trade-offs &amp; interview prep.
+          <p style={{ margin: '0.3rem 0 0.65rem', fontSize: '0.8rem', color: 'var(--color-muted)' }}>
+            Switch projects or jump to a section below.
           </p>
 
           <div className="docs-nav-list">
@@ -161,7 +162,7 @@ export const ProjectDocsPage: React.FC = () => {
                     flexShrink: 0,
                     background: p.liveUrl ? 'var(--color-success)' : 'rgba(148, 163, 184, 0.45)',
                   }}
-                  title={p.liveUrl ? 'Live deployment available' : 'Repo / local setup'}
+                  title={p.liveUrl ? 'Live deployment available' : 'Repository build'}
                 />
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {p.title}
@@ -183,20 +184,13 @@ export const ProjectDocsPage: React.FC = () => {
         <div className="docs-main">
           {/* Header Card */}
           <article id="overview" className="glass-card docs-section-card">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.35rem', alignItems: 'center' }}>
+            <div className="docs-header-row">
               <img
                 src={project.thumbnail}
                 alt={project.title}
-                style={{
-                  width: 112,
-                  height: 112,
-                  borderRadius: 16,
-                  objectFit: 'cover',
-                  border: 'var(--glass-border)',
-                  flexShrink: 0,
-                }}
+                className="docs-header-thumb"
               />
-              <div style={{ flex: '1 1 260px' }}>
+              <div style={{ flex: '1 1 0', minWidth: 0 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <span className="section-eyebrow" style={{ marginBottom: 0 }}>
                     {project.categoryLabel}
@@ -216,7 +210,7 @@ export const ProjectDocsPage: React.FC = () => {
                   )}
                 </div>
 
-                <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', marginBottom: '0.5rem' }}>
+                <h1 style={{ fontSize: 'clamp(1.42rem, 3.2vw, 2.1rem)', marginBottom: '0.45rem' }}>
                   <span className="gradient-text">{project.title}</span>
                 </h1>
 
@@ -231,7 +225,7 @@ export const ProjectDocsPage: React.FC = () => {
                 <div style={{ fontSize: '0.74rem', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   Primary Stack
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '0.92rem', marginTop: '0.2rem' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', marginTop: '0.2rem' }}>
                   {project.tech.join(' · ')}
                 </div>
               </div>
@@ -239,7 +233,7 @@ export const ProjectDocsPage: React.FC = () => {
                 <div style={{ fontSize: '0.74rem', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   Pipeline Stages
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '0.92rem', marginTop: '0.2rem', color: 'var(--color-accent-primary)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', marginTop: '0.2rem', color: 'var(--color-accent-primary)' }}>
                   {project.docs.pipelineSteps.length} Architectural Steps
                 </div>
               </div>
@@ -247,7 +241,7 @@ export const ProjectDocsPage: React.FC = () => {
                 <div style={{ fontSize: '0.74rem', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   Interview Readiness
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '0.92rem', marginTop: '0.2rem', color: 'var(--color-success)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', marginTop: '0.2rem', color: 'var(--color-success)' }}>
                   {project.docs.interviewQA.length} Core Q&amp;A Topics
                 </div>
               </div>
@@ -256,78 +250,60 @@ export const ProjectDocsPage: React.FC = () => {
 
           {/* Architecture Flow */}
           <article id="architecture" className="glass-card docs-section-card">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.8rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.75rem' }}>
               <Layers size={20} color="var(--color-accent-primary)" />
-              <h2 style={{ fontSize: '1.25rem' }}>System Architecture &amp; Data Flow</h2>
+              <h2 style={{ fontSize: '1.22rem' }}>System Architecture &amp; Data Flow</h2>
             </div>
-            <p className="docs-justified" style={{ color: 'var(--color-muted)', marginBottom: '1.25rem', fontSize: '0.95rem' }}>
+            <p className="docs-justified" style={{ color: 'var(--color-muted)', marginBottom: '1.15rem', fontSize: '0.94rem' }}>
               {project.docs.architectureSummary}
             </p>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
-                gap: '0.85rem',
-                alignItems: 'stretch',
-              }}
-            >
-              {project.docs.pipelineSteps.map((step, i) => (
-                <div
-                  key={step.label}
-                  style={{
-                    padding: '1rem',
-                    borderRadius: 12,
-                    border: '1px solid rgba(var(--color-glow-rgba), 0.25)',
-                    background: 'rgba(var(--color-glow-rgba), 0.05)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '0.35rem',
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--color-accent-primary)' }}>
-                        STEP 0{i + 1}
-                      </span>
-                      {i < project.docs.pipelineSteps.length - 1 && (
-                        <ArrowRight size={14} color="var(--color-accent-secondary)" aria-hidden="true" />
-                      )}
+            <div className="docs-pipeline-grid">
+              {project.docs.pipelineSteps.map((step, i) => {
+                const isLast = i === project.docs.pipelineSteps.length - 1;
+                return (
+                  <div key={step.label} className="docs-pipeline-card">
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
+                        <span
+                          style={{
+                            fontSize: '0.72rem',
+                            fontWeight: 800,
+                            color: isLast ? 'var(--color-success)' : 'var(--color-accent-primary)',
+                            letterSpacing: '0.06em',
+                          }}
+                        >
+                          {isLast ? `OUTPUT · STEP 0${i + 1}` : `STEP 0${i + 1}`}
+                        </span>
+                        {isLast ? (
+                          <CheckCircle2 size={15} color="var(--color-success)" aria-hidden="true" />
+                        ) : (
+                          <ArrowRight size={14} color="var(--color-accent-secondary)" aria-hidden="true" />
+                        )}
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.25rem' }}>
+                        {step.label}
+                      </div>
                     </div>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem', marginBottom: '0.25rem' }}>
-                      {step.label}
+                    <div style={{ fontSize: '0.84rem', color: 'var(--color-muted)', lineHeight: 1.55 }}>
+                      {step.detail}
                     </div>
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--color-muted)', lineHeight: 1.5 }}>
-                    {step.detail}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </article>
 
           {/* Tech Stack Deep Dive */}
           <article id="tech-stack" className="glass-card docs-section-card">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '1.1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '1.05rem' }}>
               <Cpu size={20} color="var(--color-accent-primary)" />
-              <h2 style={{ fontSize: '1.25rem' }}>Tech Stack Deep-Dive &amp; Trade-offs</h2>
+              <h2 style={{ fontSize: '1.22rem' }}>Tech Stack Deep-Dive &amp; Trade-offs</h2>
             </div>
 
             <div className="docs-tech-grid">
               {project.docs.techDeepDive.map((item) => (
-                <div
-                  key={item.name}
-                  style={{
-                    padding: '1.1rem 1.2rem',
-                    borderRadius: 12,
-                    border: 'var(--glass-border)',
-                    background: 'var(--chip-bg)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.6rem',
-                  }}
-                >
+                <div key={item.name} className="docs-tech-card">
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                     <strong style={{ color: 'var(--color-accent-primary)', fontSize: '1.02rem' }}>
                       {item.name}
@@ -351,27 +327,45 @@ export const ProjectDocsPage: React.FC = () => {
 
           {/* Engineering Challenges */}
           <article id="challenges" className="glass-card docs-section-card">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '1.1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '1.05rem' }}>
               <ShieldAlert size={20} color="var(--color-accent-secondary)" />
-              <h2 style={{ fontSize: '1.25rem' }}>Engineering Challenges &amp; Solutions</h2>
+              <h2 style={{ fontSize: '1.22rem' }}>Engineering Challenges &amp; Solutions</h2>
             </div>
 
             <div style={{ display: 'grid', gap: '0.9rem' }}>
               {project.docs.challenges.map((c, idx) => (
                 <div key={idx} className="docs-challenge-split">
                   <div className="docs-challenge-col docs-challenge-col--problem">
-                    <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-error)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+                    <div
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
+                        color: 'var(--color-error)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                        marginBottom: '0.35rem',
+                      }}
+                    >
                       Challenge 0{idx + 1}
                     </div>
-                    <p className="docs-justified" style={{ margin: 0, fontSize: '0.92rem' }}>
+                    <p className="docs-justified" style={{ margin: 0, fontSize: '0.91rem' }}>
                       {c.challenge}
                     </p>
                   </div>
                   <div className="docs-challenge-col docs-challenge-col--solution">
-                    <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-success)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+                    <div
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
+                        color: 'var(--color-success)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                        marginBottom: '0.35rem',
+                      }}
+                    >
                       Engineered Solution
                     </div>
-                    <p className="docs-justified" style={{ margin: 0, fontSize: '0.92rem', color: 'var(--color-muted)' }}>
+                    <p className="docs-justified" style={{ margin: 0, fontSize: '0.91rem', color: 'var(--color-muted)' }}>
                       {c.solution}
                     </p>
                   </div>
@@ -389,18 +383,28 @@ export const ProjectDocsPage: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '0.75rem',
-                marginBottom: '1.1rem',
+                marginBottom: '1.05rem',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                 <HelpCircle size={20} color="var(--color-accent-primary)" />
-                <h2 style={{ fontSize: '1.25rem' }}>Interview Concepts &amp; Q&amp;A</h2>
+                <h2 style={{ fontSize: '1.22rem' }}>Interview Concepts &amp; Q&amp;A</h2>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button type="button" className="btn-glass" style={{ padding: '0.35rem 0.7rem', fontSize: '0.8rem' }} onClick={expandAll}>
+                <button
+                  type="button"
+                  className="btn-glass"
+                  style={{ padding: '0.35rem 0.7rem', fontSize: '0.8rem' }}
+                  onClick={expandAll}
+                >
                   Expand All
                 </button>
-                <button type="button" className="btn-glass" style={{ padding: '0.35rem 0.7rem', fontSize: '0.8rem' }} onClick={collapseAll}>
+                <button
+                  type="button"
+                  className="btn-glass"
+                  style={{ padding: '0.35rem 0.7rem', fontSize: '0.8rem' }}
+                  onClick={collapseAll}
+                >
                   Collapse All
                 </button>
               </div>
@@ -417,7 +421,7 @@ export const ProjectDocsPage: React.FC = () => {
                       onClick={() => toggleQuestion(idx)}
                       aria-expanded={isOpen}
                     >
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                      <span style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
                         <span
                           style={{
                             fontSize: '0.74rem',
@@ -427,6 +431,7 @@ export const ProjectDocsPage: React.FC = () => {
                             background: 'rgba(var(--color-glow-rgba), 0.14)',
                             color: 'var(--color-accent-primary)',
                             flexShrink: 0,
+                            marginTop: '0.1rem',
                           }}
                         >
                           Q{idx + 1}
@@ -438,32 +443,42 @@ export const ProjectDocsPage: React.FC = () => {
                         style={{
                           flexShrink: 0,
                           transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                          transition: 'transform 180ms ease',
+                          transition: 'transform 200ms ease',
                           color: 'var(--color-accent-primary)',
                         }}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="interview-qa-answer">
-                        <p className="docs-justified" style={{ margin: '0 0 0.85rem', color: 'var(--color-text)' }}>
-                          {qa.answer}
-                        </p>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                          {qa.keyConcepts.map((kc) => (
-                            <span
-                              key={kc}
-                              className="tech-pill"
-                              style={{
-                                borderColor: 'rgba(var(--color-glow-rgba), 0.3)',
-                                color: 'var(--color-accent-primary)',
-                              }}
-                            >
-                              {kc}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22 }}
+                          style={{ overflow: 'hidden' }}
+                        >
+                          <div className="interview-qa-answer">
+                            <p className="docs-justified" style={{ margin: '0 0 0.85rem', color: 'var(--color-text)' }}>
+                              {qa.answer}
+                            </p>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                              {qa.keyConcepts.map((kc) => (
+                                <span
+                                  key={kc}
+                                  className="tech-pill"
+                                  style={{
+                                    borderColor: 'rgba(var(--color-glow-rgba), 0.3)',
+                                    color: 'var(--color-accent-primary)',
+                                  }}
+                                >
+                                  {kc}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
@@ -472,12 +487,17 @@ export const ProjectDocsPage: React.FC = () => {
 
           {/* Local Setup Commands */}
           <article id="local-setup" className="glass-card docs-section-card">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', gap: '0.5rem', flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                 <Terminal size={19} color="var(--color-accent-primary)" />
                 <h2 style={{ fontSize: '1.15rem' }}>Deployment &amp; Quick Setup</h2>
               </div>
-              <button type="button" className="btn-glass" style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }} onClick={handleCopySetup}>
+              <button
+                type="button"
+                className="btn-glass"
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
+                onClick={handleCopySetup}
+              >
                 {copiedCmd ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedCmd ? 'Copied' : 'Copy'}</span>
               </button>
@@ -493,7 +513,7 @@ export const ProjectDocsPage: React.FC = () => {
               <Link
                 to={`/projects/${prevProject.slug}/docs`}
                 className="glass-card glass-card-interactive"
-                style={{ padding: '1rem 1.2rem', textDecoration: 'none', color: 'var(--color-text)' }}
+                style={{ padding: '1rem 1.15rem', textDecoration: 'none', color: 'var(--color-text)' }}
                 onClick={() => setOpenQuestions({ 0: true })}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--color-muted)', marginBottom: '0.25rem' }}>
@@ -509,7 +529,7 @@ export const ProjectDocsPage: React.FC = () => {
               <Link
                 to={`/projects/${nextProject.slug}/docs`}
                 className="glass-card glass-card-interactive"
-                style={{ padding: '1rem 1.2rem', textDecoration: 'none', color: 'var(--color-text)', textAlign: 'right' }}
+                style={{ padding: '1rem 1.15rem', textDecoration: 'none', color: 'var(--color-text)', textAlign: 'right' }}
                 onClick={() => setOpenQuestions({ 0: true })}
               >
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--color-muted)', marginBottom: '0.25rem' }}>

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Cpu,
   Code2,
@@ -11,8 +11,16 @@ import {
   BookOpen,
   Compass,
   Sparkles,
+  HelpCircle,
+  ChevronDown,
 } from 'lucide-react';
-import { SKILL_GROUPS, PREP_TOPIC_GROUPS, type SkillCategoryKey } from '../data/skills';
+import {
+  SKILL_GROUPS,
+  PREP_TOPIC_GROUPS,
+  HIGH_FREQ_QA,
+  type SkillCategoryKey,
+  type HighFreqCategory,
+} from '../data/skills';
 import { PROJECTS } from '../data/projects';
 
 const CATEGORY_TABS: Array<{ key: SkillCategoryKey; label: string; icon: React.ElementType }> = [
@@ -22,6 +30,15 @@ const CATEGORY_TABS: Array<{ key: SkillCategoryKey; label: string; icon: React.E
   { key: 'databases', label: 'Databases', icon: Database },
   { key: 'ml', label: 'AI & ML', icon: BrainCircuit },
   { key: 'tools', label: 'DevOps & APIs', icon: Cpu },
+];
+
+const QA_TABS: Array<{ key: HighFreqCategory; label: string }> = [
+  { key: 'all', label: 'All Topics' },
+  { key: 'dsa', label: 'DSA & Logic' },
+  { key: 'frontend', label: 'React & Frontend' },
+  { key: 'backend', label: 'Node & System Design' },
+  { key: 'databases', label: 'MongoDB & SQL' },
+  { key: 'aiml', label: 'Python & AI/ML' },
 ];
 
 const GROUP_ICONS: Record<string, React.ElementType> = {
@@ -34,14 +51,35 @@ const GROUP_ICONS: Record<string, React.ElementType> = {
 
 export const SkillsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<SkillCategoryKey>('all');
+  const [selectedQACategory, setSelectedQACategory] = useState<HighFreqCategory>('all');
+  const [openQAs, setOpenQAs] = useState<Record<string, boolean>>({ hq1: true });
 
   const visibleGroups = useMemo(() => {
     if (selectedCategory === 'all') return SKILL_GROUPS;
     return SKILL_GROUPS.filter((g) => g.key === selectedCategory);
   }, [selectedCategory]);
 
+  const visibleQAs = useMemo(() => {
+    if (selectedQACategory === 'all') return HIGH_FREQ_QA;
+    return HIGH_FREQ_QA.filter((q) => q.category === selectedQACategory);
+  }, [selectedQACategory]);
+
   const getProjectTitle = (slug: string) =>
     PROJECTS.find((p) => p.slug === slug)?.title ?? slug;
+
+  const toggleQA = (id: string) => {
+    setOpenQAs((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const expandAllQA = () => {
+    const next: Record<string, boolean> = {};
+    visibleQAs.forEach((q) => {
+      next[q.id] = true;
+    });
+    setOpenQAs(next);
+  };
+
+  const collapseAllQA = () => setOpenQAs({});
 
   return (
     <motion.section
@@ -60,8 +98,8 @@ export const SkillsPage: React.FC = () => {
           <span className="gradient-text">Skills &amp; Interview Concepts</span>
         </h1>
         <p className="section-subtitle">
-          Core technologies mapped to real projects alongside essential CS, system design, and
-          ML preparation topics.
+          Core technologies mapped to real projects alongside essential CS concepts and high-frequency
+          interview questions with answers.
         </p>
       </div>
 
@@ -132,7 +170,7 @@ export const SkillsPage: React.FC = () => {
                       <strong style={{ fontSize: '0.98rem' }}>{skill.name}</strong>
                     </div>
 
-                    <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-muted)', lineHeight: 1.5 }}>
+                    <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--color-muted)', lineHeight: 1.55 }}>
                       {skill.tagline}
                     </p>
 
@@ -221,6 +259,150 @@ export const SkillsPage: React.FC = () => {
               </div>
             </motion.article>
           ))}
+        </div>
+      </div>
+
+      {/* High-Frequency Interview Questions & Answers */}
+      <div style={{ marginTop: '3.5rem' }}>
+        <div className="section-header" style={{ marginBottom: '1.75rem' }}>
+          <span className="section-eyebrow">
+            <HelpCircle size={14} /> Rapid Revision Deck
+          </span>
+          <h2 className="section-title" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)' }}>
+            <span className="gradient-text">High-Frequency Interview Questions</span>
+          </h2>
+          <p className="section-subtitle">
+            Concise, structured answers to frequently asked software engineering, database, DSA, and ML questions.
+          </p>
+        </div>
+
+        <div className="glass-card docs-section-card">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              marginBottom: '1.25rem',
+            }}
+          >
+            <div className="filter-pills" role="toolbar" aria-label="Filter interview questions">
+              {QA_TABS.map((tab) => {
+                const active = selectedQACategory === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    className={`filter-pill ${active ? 'active' : ''}`}
+                    style={{ padding: '0.4rem 0.85rem', fontSize: '0.84rem' }}
+                    onClick={() => setSelectedQACategory(tab.key)}
+                    aria-pressed={active}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button
+                type="button"
+                className="btn-glass"
+                style={{ padding: '0.38rem 0.75rem', fontSize: '0.8rem' }}
+                onClick={expandAllQA}
+              >
+                Expand All
+              </button>
+              <button
+                type="button"
+                className="btn-glass"
+                style={{ padding: '0.38rem 0.75rem', fontSize: '0.8rem' }}
+                onClick={collapseAllQA}
+              >
+                Collapse All
+              </button>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gap: '0.8rem' }}>
+            {visibleQAs.map((qa, idx) => {
+              const isOpen = !!openQAs[qa.id];
+              return (
+                <div key={qa.id} className="interview-qa-item" data-open={isOpen}>
+                  <button
+                    type="button"
+                    className="interview-qa-trigger"
+                    onClick={() => toggleQA(qa.id)}
+                    aria-expanded={isOpen}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', flex: 1 }}>
+                      <span
+                        style={{
+                          fontSize: '0.74rem',
+                          fontWeight: 800,
+                          padding: '0.2rem 0.5rem',
+                          borderRadius: 6,
+                          background: 'rgba(var(--color-glow-rgba), 0.14)',
+                          color: 'var(--color-accent-primary)',
+                          flexShrink: 0,
+                          marginTop: '0.1rem',
+                        }}
+                      >
+                        Q{idx + 1}
+                      </span>
+                      <span style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                        <span>{qa.question}</span>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--color-accent-secondary)' }}>
+                          {qa.categoryLabel}
+                        </span>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      style={{
+                        flexShrink: 0,
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 200ms ease',
+                        color: 'var(--color-accent-primary)',
+                      }}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.22 }}
+                        style={{ overflow: 'hidden' }}
+                      >
+                        <div className="interview-qa-answer">
+                          <p className="docs-justified" style={{ margin: '0 0 0.85rem', color: 'var(--color-text)' }}>
+                            {qa.answer}
+                          </p>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                            {qa.keyPoints.map((kp) => (
+                              <span
+                                key={kp}
+                                className="tech-pill"
+                                style={{
+                                  borderColor: 'rgba(var(--color-glow-rgba), 0.3)',
+                                  color: 'var(--color-accent-primary)',
+                                }}
+                              >
+                                {kp}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </motion.section>
